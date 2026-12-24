@@ -188,7 +188,7 @@ button{font-size:14px;transition:transform .14s ease-out,background .14s,color .
 .gift #content>small{display:block;margin-top:10px;font:13px/1.45 system-ui;color:#45605a}
 #info .heroAvatar:disabled{cursor:default}
 #sources{display:none}
-</style><header><h1>Ættartré</h1><nav><button id="discover">Stories</button><button id="albumOpen">Photos</button><button id="time">Timeline</button><button id="mapOpen">Map</button><button id="people">Search</button><button id="sources" hidden>Christmas</button><button id="gallery" hidden>Archive</button><button id="places" hidden>Places</button><button id="kin" hidden>Relatives</button></nav><span id="note"></span><button class="primary" id="download">Start here</button></header>
+</style><header><h1>Ættartré</h1><nav><button id="discover">Stories</button><button id="albumOpen">Photos</button><button id="time">Timeline</button><button id="mapOpen">Map</button><button id="people">Search</button><button id="sources" hidden>About</button><button id="gallery" hidden>Archive</button><button id="places" hidden>Places</button><button id="kin" hidden>Relatives</button></nav><span id="note"></span><button class="primary" id="download">Start here</button></header>
 <main><div id="chart"><svg id="fan" aria-label="Ancestry fan. Drag to pan, scroll to zoom." tabindex="0"></svg></div></main>
 <div id="controls"><div class="pill filter"><select id="evidence" aria-label="Evidence on the entire path"><option value="0">Supported links</option><option value="1">Include likely links</option><option value="3" selected>Include all theories</option></select></div><div class="pill"><select id="depth" aria-label="Visible generations"></select><button id="allView">Fit all</button></div><div class="pill"><button class="sign" id="minus" aria-label="Zoom out">−</button><button id="pct" title="Fit selection">100%</button><button class="sign" id="plus" aria-label="Zoom in">+</button><button id="homeView" title="Reset to Elmar" aria-label="Reset to Elmar"><svg style="display:block;width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11 12 3l9 8v9h-6v-6H9v6H3z"/></svg></button></div></div>
 <div id="jump" aria-label="Explore a branch"><button data-go="9000000" style="--c:#997fae">Þórður</button><button data-go="4" style="--c:#598ca4">Einar</button><button data-go="5" style="--c:#af8750">Jóhanna</button><button data-go="6" style="--c:#628c6b">Jens</button><button data-go="7" style="--c:#628c6b">Sigríður</button></div><div id="trail"></div><div id="tip"></div><div hidden><div id="rail"></div><div id="list"></div><div id="branches"></div><div id="count"></div></div>
@@ -677,7 +677,7 @@ time.onclick=()=>{
 }
 }
 function welcome(){
- show('Gleðileg jól');info.classList.add('gift')
+ show('Start here');info.classList.add('gift')
  let hero=el(content,'button','',()=>zoom(vault.place4));hero.className='cover';let img=el(hero,'img');img.src=vault.place4.url;img.alt=vault.place4.title
  el(hero,'span','Vopnafjörður  ↗')
  let credit=el(content,'a',vault.place4.title+' ↗');credit.href=vault.place4.href;credit.target='_blank';credit.className='credit'
@@ -689,5 +689,5 @@ function welcome(){
  let t=records[i].tales?.[j];let b=el(list,'button','',()=>t?readTale(t):photos());b.append(avatar(i,43));let text=el(b,'span');el(text,'small',tag);el(text,'strong',t?t.title:'Five photographs of Jens');el(b,'span','→')}
  el(content,'small','The tree includes theories. Choose “Supported links” to hide uncertain branches.')
 }
-download.onclick=welcome;draw();welcome()
+download.onclick=welcome;draw()
 </script></html>
