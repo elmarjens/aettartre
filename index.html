@@ -235,6 +235,33 @@ button{font-size:14px;transition:transform .14s ease-out,background .14s,color .
 @media(prefers-reduced-motion:reduce){#reel *,.covers *{animation:none!important;transition:none!important}}
 #content .playAll{display:block;width:100%;margin:12px 0 14px;padding:13px;font-size:16px}
 #reelStage:focus{outline:0}
+.dim #reelShade{background:#071018c9}
+#reelText .who{text-align:center}
+#reelText .who .bigFace{margin:0 auto 10px;border:3px solid #ffce6b;font-size:26px;display:flex;align-items:center;justify-content:center;text-align:center}
+#reelText .who h3{font:normal clamp(23px,3.3dvh,31px)/1.12 Georgia,serif;margin:0;color:#fff}
+#reelText .kin{font:600 16px/1.4 system-ui;color:#ffdf9e;margin-top:5px}
+#reelText .facts{font:14px/1.4 system-ui;color:#ffffffd9;margin-top:3px}
+#reelText .maps{margin:12px 0 14px}
+#reelText .maps svg{display:block;width:100%;height:auto;max-height:22dvh;margin:0;border:0;background:none}
+#reelText .where{margin:8px auto 0;display:flex;align-items:center;justify-content:center;gap:12px}
+#reelText .where svg{width:104px;max-height:9dvh}
+#reelText .where figcaption{font:600 15px system-ui;color:#fff}
+.trail{stroke-dasharray:1;animation:trail 1.5s .25s ease-out both}@keyframes trail{from{stroke-dashoffset:1}}
+.ping{transform-box:fill-box;transform-origin:50% 50%;animation:ping 1.9s ease-out infinite}@keyframes ping{from{transform:scale(.8);opacity:1}to{transform:scale(2.3);opacity:0}}
+#reelText .chain{display:flex;align-items:flex-start;justify-content:center}
+#reelText .chain button{background:none;border:0;padding:0 3px;margin:0;border-radius:8px;flex:1 1 0;min-width:0;max-width:66px;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+#reelText .chain button+button::before{content:"";position:absolute;height:2px;background:#ffce6b;top:20px;right:calc(50% + 22px);width:calc(100% - 44px)}
+#reelText .chain small{font:12px/1.2 system-ui;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#reelText .chain .gap{font:600 13px system-ui;color:#ffdf9e;align-self:flex-start;margin-top:12px;padding:0 3px}
+#reelText .quiz p{margin-bottom:18px}
+#reelText .quiz button{display:block;width:100%;text-align:left;font:17px/1.3 system-ui;background:#ffffff26;border:1px solid #ffffff4d;border-radius:14px;padding:14px 16px;margin:0 0 10px;min-height:48px;opacity:1}
+#reelText .quiz .right{background:#1f7a55;border-color:#7be0b0}#reelText .quiz .wrong{background:#8b3a32;border-color:#f0a196}
+#reelText .verdict{min-height:24px;font:600 15px system-ui;color:#ffdf9e}
+#reelText .upnext{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#ffffff1f;border:0;border-radius:16px;padding:10px;margin:0}
+#reelText .upnext .thumb{flex:none;position:relative;width:62px;height:84px;border-radius:10px;overflow:hidden}
+#reelText .upnext .thumb svg,#reelText .upnext .thumb img{width:100%;height:100%;object-fit:cover;max-height:none;margin:0;border-radius:0}
+#reelText .upnext small{display:block;font:13px system-ui;color:#ffdf9e}#reelText .upnext strong{font:19px/1.2 Georgia,serif;color:#fff}
+#content .playlists{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;padding-bottom:4px}#content .playlists button{flex:none;margin:0;white-space:nowrap}
 /*endreelcss*/
 #info.gift{width:min(560px,94vw);background:#fcfaf4}
 .gift h2{font:normal clamp(31px,5vw,44px) Georgia;color:#7e352a;margin:0 0 16px}
@@ -378,18 +405,77 @@ function framesOf(t){
  }
  return out.map(x=>x.replaceAll('∙','.'))
 }
+
+/* Who is this? Relationship, mini family map, faces and place */
+const kin=i=>{let g=generation(i),m=i%2===0;if(i===1)return 'Elmar himself';if(g===2)return 'Elmar’s '+(m?'father':'mother');let n=g-3,w=m?'grandfather':'grandmother';return 'Elmar’s '+(n===0?w:n<3?'great-'.repeat(n)+w:n+' × great-'+w)}
+const pathTo=i=>{let a=[+i];while(a[0]!==1)a.unshift(childOf(a[0]));return a}
+const firstName=i=>records[i].full.split(' ')[0]
+function fanMap(i){
+ let path=pathTo(i),on=new Set(path),far=Math.max(9,generation(i)+1),pos={}
+ const at=k=>{if(pos[k])return pos[k];let g=generation(k),base=k>=STEP?STEP*2**(g-3):2**(g-1),n=k>=STEP?2**(g-3):2**(g-1),f=(k-base+.5)/n,deg=k===1?0:k===2?232:k===3?328:k>=STEP?168+f*34:204+f*168,r=k===1?0:16+94*Math.pow((g-1)/(far-1),.8),a=deg*Math.PI/180;return pos[k]=[(150+r*Math.cos(a)*1.12).toFixed(1),(116+r*Math.sin(a)).toFixed(1)]}
+ let lines='',dots='',gold='',gd=''
+ for(let k of Object.keys(records).map(Number)){if(k===1||generation(k)>far||!records[childOf(k)])continue;let p=at(k),q=at(childOf(k));if(on.has(k)){gold+='M'+q+'L'+p;if(k!==+i)gd+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.2"/>'}else{lines+='M'+q+'L'+p;dots+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.7"/>'}}
+ let e=at(+i)
+ return '<svg class="fan" viewBox="0 0 300 150" role="img" aria-label="Place in the family tree"><path d="'+lines+'" stroke="#ffffff45" stroke-width=".8" fill="none"/><g fill="#ffffff8c">'+dots+'</g><path class="trail" pathLength="1" d="'+gold+'" stroke="#ffce6b" stroke-width="2.4" fill="none" stroke-linecap="round"/><g fill="#ffce6b">'+gd+'</g><circle cx="150" cy="116" r="6" fill="#fff"/><circle class="ping" cx="'+e[0]+'" cy="'+e[1]+'" r="7" fill="none" stroke="#ffce6b" stroke-width="2"/><circle cx="'+e[0]+'" cy="'+e[1]+'" r="5.4" fill="#ffce6b"/></svg>'
+}
+const morePoints=[["Ingólfsfjörður",183,100],["Norðurfjörður",188,97],["Ófeigsfjörður",180,97],["Árneskirkja",189,102],["Steinstún",188,96],["Gjögur",199,105],["Teigarhorn",591,276],["Heydalir",601,260],["Skálar",566,65],["Skálatún",180,342],["Eyrarbakka",211,383],["Grund",379,166],["Hraun",205,374],["Garðskagi",124,354],["Reykholtsdalur",205,278],["Sturlureykir",208,276],["Reykholtsdal",205,278],["Keldunúpur",387,388],["Árbær",250,383],["Arnarhóll",167,345],["Ytra-Lón",554,69]]
+const tidyPlace={Eyrarbakka:'Eyrarbakki',Reykholtsdal:'Reykholtsdalur','Árneskirkja':'Árnes'}
+const whereFix={'The first votes for women':'Reykjavík','Who answers for a private army?':0,'What became of the Vesta':0,'The farm that was not supposed to exist':0,'Two brothers who never came home':'Grindavík','The son who vanished in America':'Strandir','Cards and kleinur':'Vopnafjörður','From parish care to Reykjavík and back':'Vopnafjörður'}
+function placeOf(t){
+ let fix=t.where??whereFix[t.title];if(fix===0)return
+ let pts=[...icelandPoints,...morePoints,['Strandir',183,98],['Langanes',555,66],['Grindavík',138,385]],texts=[fix||t.when,t.title,...t.paras,records[t.i].place||'']
+ for(let x of texts){let hit=pts.filter(p=>x.includes(p[0])).sort((a,b)=>x.indexOf(a[0])-x.indexOf(b[0]))[0];let dk=x.search(/Copenhagen|København/),is=hit?x.indexOf(hit[0]):1e9;if(dk>=0&&dk<is)return ['Copenhagen',385.3,68.6,true];if(hit)return [tidyPlace[hit[0]]||hit[0],hit[1],hit[2]]}
+}
+function placeMap(p){
+ let [n,x,y,abroad]=p,r=abroad?1.5:15
+ return '<figure class="where"><svg viewBox="'+(abroad?'350 44 62 44':'0 0 700 480')+'" role="img" aria-label="Map: '+n+'"><path d="'+(abroad?worldLand:iceLand)+'" fill="#ffffff38" stroke="#ffffffa0" stroke-width="'+(abroad?.25:3)+'"/><circle class="ping" cx="'+x+'" cy="'+y+'" r="'+r*1.5+'" fill="none" stroke="#ffce6b" stroke-width="'+r/3+'"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#ffce6b"/></svg><figcaption>'+n+'</figcaption></figure>'
+}
+function ageThen(t){let p=records[t.i],b=(p.born||'').match(/1[4-9]\d\d/),w=t.when.match(/1[4-9]\d\d/g);if(!b||!w||w.length>1||/^c\.|about/.test(p.born)||/[–-]/.test(t.when)||/remember|recall|publish|after|by |tribute|s\b/i.test(t.when))return;let a=w[0]-b[0];if(a>0&&a<96)return firstName(t.i)+' was about '+a+' that year'}
+function whoCard(box,t){
+ let i=+t.i,rank=pathRank(i);box.classList.add('who')
+ let big=avatar(i,84);big.classList.add('bigFace');box.append(big)
+ el(box,'h3',records[i].full);el(box,'div',i===1?'The start of this tree':kin(i)).className='kin'
+ let facts=[ageThen(t),rank?['','A likely link','A possible link, not verified','Records disagree about this link'][rank]:''].filter(Boolean);if(facts.length)el(box,'div',facts.join(' · ')).className='facts'
+ let maps=el(box,'div');maps.className='maps';maps.innerHTML=fanMap(i);let p=placeOf(t);if(p)maps.insertAdjacentHTML('beforeend',placeMap(p))
+ let path=pathTo(i),show=path.length>6?[...path.slice(0,3),0,...path.slice(-2)]:path,row=el(box,'div');row.className='chain'
+ for(let k of show){if(!k){el(row,'span','+'+(path.length-5)).className='gap';continue}let b=el(row,'button','',()=>{reelGone=()=>profile(k);reel.close()});b.setAttribute('aria-label','Profile of '+records[k].full);b.append(avatar(k,42));el(b,'small',firstName(k))}
+}
+const quizzes={
+'A warship or a submarine?':['Who stopped the ship on the voyage to Norway?',['A British warship','A German submarine','The brothers told it differently'],2],
+'Who took the lifebelt?':['The pier had one lifebelt. What ruined it?',['Somebody used it as a boat fender','A winter storm','Mice'],0],
+'The builder’s cow':['How did Jón pay for the cow?',['With dried fish','With the cow’s own milk','With a summer of building work'],1],
+'A trading post on the moon':['Did Þorlákshöfn ever become a trading place?',['Yes, in 1878','No, the idea was dropped'],0],
+'What became of the Vesta':['What sank the Vesta in 1917?',['Sea ice','A storm','A German submarine'],2],
+'The day the whales came in':['What did people first think the whales were?',['Buoys','Rowing boats','Driftwood'],0],
+'What Guðrún remembered best':['How old was Guðrún when she joined the temperance movement?',['Seven','Seventeen','Twenty-seven'],0],
+'The first votes for women':['Which women got the vote in 1882?',['All women over 25','Widows and single women with their own household','Only married women'],1],
+'The house that came by sea':['How many children did Valgeir and Sesselja have?',['Eight','Twelve','Eighteen'],2],
+'Everyone blamed the engagement':['Did Johan Peter leave his studies to get married?',['Yes, and he admitted it','No, he said people had it backwards'],1],
+'“You’re a baker?”':['What did the crown prince think Johan Peter was?',['A clerk','An officer','A priest'],0],
+'Villi’s exceptionally good beer':['Villi loved the beer. What was he really drinking?',['Danish lager','Icelandic Christmas ale','Home-brewed beer'],1],
+'Who rang the forbidden bell?':['The students’ bell rang without permission. What was the punishment?',['A fine for every student','The bell lost its clapper','The bell was melted down'],1],
+'She knew every hymn by heart':['How did Guðríður learn to write?',['At a village school','From her mother','By copying a few samples of handwriting'],2]}
+const quizPick={}
+function quizCard(box,t){
+ let [q,opts,right]=quizzes[t.title],key=slug(t);box.classList.add('quiz');el(box,'div','What’s your guess?').className='when';el(box,'p',q)
+ let out,bs=opts.map((o,n)=>el(box,'button',o,()=>{if(quizPick[key]!==undefined)return;quizPick[key]=n;mark();reelT=0;reelLen=3200}))
+ out=el(box,'div');out.className='verdict';out.setAttribute('role','status')
+ function mark(){let n=quizPick[key];bs.forEach((b,k)=>{b.classList.toggle('right',k===right);b.classList.toggle('wrong',k===n&&n!==right);b.disabled=true});out.textContent=n===right?'You got it. Here’s the story.':'Not quite. Here’s the story.'}
+ if(quizPick[key]!==undefined)mark()
+}
+const playlists={'At sea':t=>sceneOf(t)[1]==='sea','Winter and Christmas':t=>/snow/.test(sceneOf(t).join())||/christmas|jól/i.test(t.title+t.paras.join()),'Strong women':t=>t.i%2===1&&t.i>1&&t.i!==213&&t.i!==9000001,'Copenhagen':t=>/Copenhagen/.test(t.when+t.paras.join()),'Family memories':t=>/Family memories|Family story|In her own words/.test(t.type)}
 const slug=t=>t.title.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ð','d').replaceAll('þ','th').replaceAll('æ','ae').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 let seenTales=new Set();try{seenTales=new Set(JSON.parse(localStorage.getItem('familyStoriesSeen')||'[]'))}catch{}
 let reelList=[],reelAt=0,reelCard=0,reelFrames=[],reelOn=false,reelT=0,reelLen=1,reelLast=0,reelHeld=false,reelGone
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches
-function openTale(t,wait){reelList=anecdotes();reelAt=Math.max(0,reelList.findIndex(a=>a.i===t.i&&a.title===t.title));reelGone=null;if(!reel.open){reel.showModal();reelStage.focus({preventScroll:true})}reelOn=!wait&&!calm;loadTale()}
+function openTale(t,wait,list){reelList=list||anecdotes();reelAt=Math.max(0,reelList.findIndex(a=>a.i===t.i&&a.title===t.title));reelGone=null;if(!reel.open){reel.showModal();reelStage.focus({preventScroll:true})}reelOn=!wait&&!calm;loadTale()}
 function loadTale(card=0){
- let t=reelList[reelAt];reelFrames=[null,...framesOf(t),0]
+ let t=reelList[reelAt];reelFrames=[null,1,...(quizzes[t.title]?[2]:[]),...framesOf(t),0]
  let photo=t.key&&vault[t.key]
  reelArt.innerHTML=photo?'':sceneSvg(t)
  if(photo){let box=el(reelArt,'div');box.className='reelPhoto';for(let k=0;k<2;k++){let im=el(box,'img');im.src=photo.url;im.alt=k?photo.title:'';im.draggable=false}}
  reelBars.innerHTML=reelFrames.map(()=>'<i><b></b></i>').join('')
- reelWho.replaceChildren(avatar(t.i,40));let x=el(reelWho,'span');x.className='txt';let n=el(x,'span',records[t.i].full);n.className='nm';el(x,'small','Generation '+generation(t.i)+(pathRank(t.i)?' · '+['','Likely link','Unverified link','Conflicting records'][pathRank(t.i)]:''))
+ reelWho.replaceChildren(avatar(t.i,40));let x=el(reelWho,'span');x.className='txt';let n=el(x,'span',records[t.i].full);n.className='nm';el(x,'small',(pathRank(t.i)?['','Likely','Unverified','Disputed'][pathRank(t.i)]+' · ':'')+(t.i===1?'Family album':kin(t.i)))
  reelWho.setAttribute('aria-label','Profile of '+records[t.i].full)
  reelCount.textContent=(reelAt+1)+' of '+reelList.length
  seenTales.add(slug(t));try{localStorage.setItem('familyStoriesSeen',JSON.stringify([...seenTales]))}catch{}
@@ -397,20 +483,23 @@ function loadTale(card=0){
 }
 function reelTo(k){
  let t=reelList[reelAt];reelCard=k;reelT=0
- let f=reelFrames[k];reelLen=k===0?4500:f===0?12000:2600+f.length*62
+ let f=reelFrames[k];reelLen=k===0?4500:f===0?12000:f===1?7000:f===2?16000:2600+f.length*62
+ reelStage.classList.toggle('dim',f===1||f===2)
  for(let [n,b] of [...reelBars.children].entries()){b.className=n<k?'done':'';b.firstChild.style.width=''}
  for(let l of reelArt.querySelectorAll('.layer'))l.style.transform='translateX('+(-k*l.dataset.depth*.75)+'px)'
  let im=reelArt.querySelector('.reelPhoto img:last-child');if(im)im.style.transform='scale('+(1+k*.035)+')'
  reelText.replaceChildren();let box=el(reelText,'div');box.className='in'
  if(k===0){let w=el(box,'div',t.when);w.className='when';el(box,'h2',t.title);if(pathRank(t.i)){let d=el(box,'div',pathRank(t.i)===1?'A likely ancestor':pathRank(t.i)===2?'A possible ancestor. The link is not verified.':'Records disagree about this family link.');d.className='doubt'}
   if(t.key&&vault[t.key]){let c=el(box,'small',vault[t.key].title);c.style.cssText='display:block;color:#ffffffd0;margin-top:10px'}}
- else if(f===0){el(box,'p',t.title).style.opacity='.85'
+ else if(f===0){let nx=reelList[(reelAt+1)%reelList.length];if(nx!==t){let u=el(box,'button','',()=>reelJump(1));u.className='upnext';let th=el(u,'span');th.className='thumb';if(nx.key&&vault[nx.key]){let im=el(th,'img');im.src=vault[nx.key].url;im.alt=''}else th.innerHTML=sceneSvg(nx,true);let tx=el(u,'span');el(tx,'small','Up next');el(tx,'strong',nx.title)}
   let r=el(box,'div');r.className='refs';let first=records[t.i].full.split(' ')[0]
   el(r,'button','Meet '+first+' →',()=>{reelGone=()=>profile(t.i);reel.close()}).className='main'
   if(location.protocol!=='file:')el(r,'button','Share this story',e=>shareTale(t,e.target))
   for(let [name,url] of t.refs||[]){let a=el(r,'a',name+' ↗');a.href=url;a.target='_blank';a.rel='noreferrer'}
   if(t.key&&vault[t.key]?.href){let a=el(r,'a','Picture: '+vault[t.key].title+' ↗');a.href=vault[t.key].href;a.target='_blank';a.rel='noreferrer'}
   else if(!t.key){let c=el(box,'small','The scene is an illustration.');c.style.cssText='display:block;color:#ffffffb0;margin-top:10px'}}
+ else if(f===1)whoCard(box,t)
+ else if(f===2)quizCard(box,t)
  else el(box,'p',f)
  reelState()
 }
@@ -440,6 +529,7 @@ reel.onclose=()=>{reelOn=false;reelArt.replaceChildren();reelText.replaceChildre
 function taleShelf(grid){
  grid.classList.add('covers')
  let play=el(content,'button','▶  Play all',playAll);play.className='primary playAll';grid.before(play)
+ let lists=el(content,'div');lists.className='playlists';grid.before(lists);for(let [n,f] of Object.entries(playlists)){let a=anecdotes().filter(f);if(a.length>2)el(lists,'button','▶ '+n+' · '+a.length,()=>{openTale(a[0],false,a);reelOn=true;reelState()})}
  for(let t of anecdotes()){
   let b=el(grid,'button','',()=>openTale(t))
   if(t.key){let im=el(b,'img');im.className='fill';im.src=vault[t.key].url;im.alt='';im.loading='lazy';if(['award','lions','dk68','nicPhoto','pair','kobke'].includes(t.key))im.style.objectPosition='50% 20%'}
