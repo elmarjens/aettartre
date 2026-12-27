@@ -289,6 +289,30 @@ nav button,footer button,footer select,#evidence,#depth,#content button,#info>bu
 #reelText blockquote{margin:0 0 14px;padding-left:12px;border-left:3px solid #ffdf9e}#reelText blockquote p{font-style:italic;font-size:clamp(21px,3.1dvh,31px);overflow-wrap:anywhere;hyphens:auto}
 #reelText .trans{font:clamp(17px,2.4dvh,21px)/1.4 Georgia,serif;color:#fff;margin-bottom:12px;text-shadow:0 1px 10px #000a}#reelText cite{font:normal 14px/1.4 system-ui;color:#ffdf9e;text-shadow:0 1px 8px #000}
 /*endreelcss*/
+/*extracss*/
+#content .gap{border:1px solid #203f3920;border-radius:16px;padding:12px 14px;margin:10px 0;background:#fffefa}
+#content .gap .kinrow{padding:0;margin:0 0 4px}
+#content .gap p{font:14px/1.45 system-ui;color:#45605a;margin:6px 0 10px}
+#content .gap>strong{font:18px Georgia}
+.gapRow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#content .gapRow button{margin:0;min-height:44px;padding:8px 16px}
+.gapRow a{font:14px system-ui;padding:12px 2px;color:#28594c}
+#content details ol{font:15px/1.5 system-ui;padding-left:22px;margin:8px 0}
+.livesHead{display:flex;align-items:baseline;gap:12px;margin:14px 0 6px;min-height:52px}
+.livesHead strong{font:normal 42px Georgia;color:#7e352a;font-variant-numeric:tabular-nums}
+.livesHead span{font:15px/1.35 system-ui;color:#45605a}
+.lives canvas{display:block;width:100%;touch-action:pan-y;cursor:ew-resize}
+.lives input[type=range]{width:100%;height:44px;margin:0;accent-color:#7e352a;padding:0;border:0;background:none}
+.livesChips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
+#content .livesChips button{flex:none;margin:0;font-size:13px;min-height:44px;padding:8px 13px;white-space:nowrap}
+#content .livesChips button[aria-pressed=true]{background:#26483e;color:#fff}
+.lives>small{display:block;font:13px/1.45 system-ui;color:#5b6b64;margin:0 0 10px}
+@media(max-width:380px){body>header nav button{padding:8px 4px;font-size:11.5px}}
+.livesHead strong{flex:none}
+#info .livesHead span{flex:1}
+@media(max-width:560px){.gapRow{gap:4px 12px}#content .gapRow button{padding:8px 13px}.gapRow a{font-size:13.5px}#content .gap{padding:12px}}
+#content .focus+button{margin-left:6px}
+/*endextracss*/
 #info.gift{width:min(560px,94vw);background:#fcfaf4}
 .gift h2{font:normal clamp(31px,5vw,44px) Georgia;color:#7e352a;margin:0 0 16px}
 #content .cover{display:block;position:relative;overflow:hidden;width:100%;padding:0;margin:0;border:0;border-radius:15px}
@@ -303,7 +327,7 @@ nav button,footer button,footer select,#evidence,#depth,#content button,#info>bu
 .gift #content>small{display:block;margin-top:10px;font:13px/1.45 system-ui;color:#45605a}
 #info .heroAvatar:disabled{cursor:default}
 #sources{display:none}
-</style><header><h1>Ættartré</h1><nav><button id="discover">Stories</button><button id="albumOpen">Photos</button><button id="time">Timeline</button><button id="mapOpen">Map</button><button id="people">Search</button><button id="sources" hidden>About</button><button id="gallery" hidden>Archive</button><button id="places" hidden>Places</button><button id="kin" hidden>Relatives</button></nav><span id="note"></span><button class="primary" id="download">▶ Play stories</button></header>
+</style><header><h1>Ættartré</h1><nav><button id="discover">Stories</button><button id="albumOpen">Photos</button><button id="time">Timeline</button><button id="mapOpen">Map</button><button id="people">Search</button><button id="missing" onclick="missingPieces()">Missing</button><button id="sources" hidden>About</button><button id="gallery" hidden>Archive</button><button id="places" hidden>Places</button><button id="kin" hidden>Relatives</button></nav><span id="note"></span><button class="primary" id="download">▶ Play stories</button></header>
 <main><div id="chart"><svg id="fan" aria-label="Ancestry fan. Drag to pan, scroll to zoom." tabindex="0"></svg></div></main>
 <div id="controls"><div class="pill filter"><select id="evidence" aria-label="Evidence on the entire path"><option value="0">Supported</option><option value="1">Very likely</option><option value="3" selected>Likely</option></select></div><div class="pill"><select id="depth" aria-label="Visible generations"></select><button id="allView">Fit all</button></div><div class="pill"><button class="sign" id="minus" aria-label="Zoom out">−</button><button id="pct" title="Fit selection">100%</button><button class="sign" id="plus" aria-label="Zoom in">+</button><button id="homeView" title="Reset to Elmar" aria-label="Reset to Elmar"><svg style="display:block;width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11 12 3l9 8v9h-6v-6H9v6H3z"/></svg></button></div></div>
 <div id="jump" aria-label="Explore a branch"><button data-go="9000000" style="--c:#997fae">Þórður</button><button data-go="4" style="--c:#598ca4">Einar</button><button data-go="5" style="--c:#af8750">Jóhanna</button><button data-go="6" style="--c:#628c6b">Jens</button><button data-go="7" style="--c:#628c6b">Sigríður</button></div><div id="trail"></div><div id="tip"></div><div hidden><div id="rail"></div><div id="list"></div><div id="branches"></div><div id="count"></div></div>
@@ -592,7 +616,7 @@ function taleShelf(grid){
   let cap=el(b,'span');cap.className='cap';el(cap,'strong',t.title);el(cap,'small',records[t.i].full+' · '+t.when+(pathRank(t.i)?' · '+sure(t.i):''))
  }
 }
-function startStories(){let h=location.hash.slice(1),t=h&&anecdotes().find(t=>slug(t)===h);if(t)openTale(t,true)}
+function startStories(){let h=location.hash.slice(1),who=/^p-(\d+)$/.exec(h);if(who&&records[who[1]])return profile(+who[1]);let t=h&&anecdotes().find(t=>slug(t)===h);if(t)openTale(t,true)}
 function playAll(){let a=anecdotes(),t=a.find(t=>!seenTales.has(slug(t)))||a[0];if(t){openTale(t);reelOn=true;reelState()}}
 addEventListener('hashchange',()=>{if(location.hash.length>1)startStories()})
 /*endreeljs*/
@@ -627,6 +651,93 @@ function readable(parent,text){
  for(let part of parts){if(buf.length+part.length>175)flush();buf+=(buf?' ':'')+part}
  flush()
 }
+/*extra*/
+const yearIn=s=>/before|after|between|\?/.test(s||'')?0:+((s||'').match(/\d{3,4}/)||[0])[0]
+function kin(i){
+ if(i<2)return ''
+ let g=generation(i),w=i!==STEP&&i%2?'mother':'father'
+ if(g===2)return 'Elmar’s '+w
+ if(g===3)return 'Elmar’s grand'+w
+ return 'Elmar’s '+(g===4?'':g===5?'great-':(g-3)+'× ')+'great-grand'+w
+}
+async function send(b,title,text,url){
+ try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title,text,url})
+ else{await navigator.clipboard.writeText((text?text+'\n':'')+url);let old=b.textContent;b.textContent='Copied ✓';setTimeout(()=>b.textContent=old,1800)}}catch(e){}
+}
+const personUrl=i=>location.href.split('#')[0]+'#p-'+i
+const openPeople=()=>Object.keys(records).map(Number).filter(i=>{let p=records[i];return i>7&&i!==STEP&&!p.same&&generation(i)<=8&&!(records[2*i]&&records[2*i+1])}).sort((a,b)=>generation(a)-generation(b)||pathRank(a)-pathRank(b)||a-b)
+const lacks=i=>records[2*i]?'mother':records[2*i+1]?'father':'parents'
+function askFor(i,b){
+ let p=records[i],y=(p.born||'').match(/\d{4}/)?.[0],rough=y&&/^c\.|about/.test(p.born),is={parents:'foreldrar hennar eða hans',mother:'móðirin',father:'faðirinn'}[lacks(i)]
+ if(lacks(i)==='parents')is='foreldrarnir'
+ let where=(p.place||'').split(' · ')[0]
+ send(b,p.full,'Veist þú '+(lacks(i)==='parents'?'hverjir '+is+' voru':'hver '+is+' var')+'? '+p.full+(y?', f. '+(rough?'um ':'')+y:'')+(where?', '+where:'')+'. Íslendingabók gæti sýnt það: islendingabok.is\n\nDo you know who the '+lacks(i)+(lacks(i)==='parents'?' were?':' was?')+' It is a missing piece in our family tree.',personUrl(i))
+}
+function churchIndex(p){
+ let plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ð','d').replaceAll('þ','th').replaceAll('Þ','Th').replaceAll('æ','ae').replaceAll('Æ','Ae'),w=p.full.split(' '),y=yearIn(p.born)
+ if(w.length<2||y<1730)return ''
+ return 'https://www.familysearch.org/en/search/record/results?f.collectionId=1584974&q.givenName='+encodeURIComponent(plain(w.slice(0,-1).join(' ')))+'&q.surname='+encodeURIComponent(plain(w.at(-1)))+'&q.birthLikeDate.from='+(y-3)+'&q.birthLikeDate.to='+(y+3)
+}
+function unlock(i){
+ let p=records[i],y=(p.born||'').match(/\d{4}/)?.[0],place=(p.place||'').split(' · ')[0]
+ if(!y)return 'An entry that names '+p.full.split(' ')[0]+' together with the '+lacks(i)+'.'
+ return 'A baptism '+(/^\d/.test(p.born)&&p.born.length>7?'on or after '+p.born.replace(/ \(.*/,''):'around '+p.born.replace(/^c\. ?/,'').replace(/ \(.*/,''))+(+y<1845&&+y>1780?', or a census listing '+p.full.split(' ')[0]+' as a child at home':'')+'.'
+}
+function askCard(box,i,full){
+ let p=records[i],c=el(box,'section');c.className='gap'
+ if(full){let a=el(c,'button','',()=>profile(i));a.className='kinrow';a.append(avatar(i,44));let t=el(a,'span',p.full);el(t,'small',[p.born&&'Born '+p.born,(p.place||'').split(' · ')[0]].filter(Boolean).join(' · ')||kin(i))}
+ else el(c,'strong',lacks(i)==='parents'?'Parents not found yet':'No '+lacks(i)+' found yet')
+ el(c,'p',(full?'Missing: '+lacks(i)+'. ':'')+'What would settle it: '+unlock(i)[0].toLowerCase()+unlock(i).slice(1))
+ let row=el(c,'div');row.className='gapRow'
+ let b=el(row,'button','Ask a relative',()=>askFor(i,b));b.className='primary'
+ for(let [n,u] of [['Íslendingabók','https://www.islendingabok.is/'],['Church index',churchIndex(p)]])if(u){let a=el(row,'a',n+' ↗');a.href=u;a.target='_blank';a.rel='noreferrer'}
+}
+function missingPieces(){
+ show('Missing pieces')
+ let open=openPeople()
+ el(content,'p',open.length+' people in the closest eight generations still lack a parent. One relative with an Íslendingabók login or an old family book could add a whole branch.').className='reading'
+ let help=el(content,'details');el(help,'summary','How to help in two minutes');let ol=el(help,'ol')
+ for(let t of ['Log in to Íslendingabók. It shows your own ancestors, so it works best if you descend from the person too.','Find the person and look at the parents.','Send Elmar a screenshot. A photo of a family book, letter or gravestone is just as good.'])el(ol,'li',t)
+ el(help,'small','The church index is free but needs a FamilySearch account. It covers only some parishes, so no hit does not mean no baptism.')
+ let last
+ for(let i of open){let k=generation(i);if(k!==last){el(content,'h3',kin(k===2?2:2**(k-1)).replace('Elmar’s ','').replace(/father$/,'parents').replace(/^./,x=>x.toUpperCase()));last=k}askCard(content,i,true)}
+}
+const marks=[[1000,'Iceland becomes Christian'],[1262,'Iceland comes under the Norwegian king'],[1402,'The plague reaches Iceland'],[1550,'Bishop Jón Arason is beheaded'],[1627,'Corsairs raid Iceland'],[1703,'Iceland’s first census'],[1707,'The great smallpox'],[1783,'The Laki eruption'],[1809,'Jørgen Jørgensen takes power'],[1845,'The Althingi returns'],[1875,'The Askja eruption'],[1918,'Iceland becomes sovereign'],[1944,'Iceland becomes a republic']]
+let livesYear=1783
+function lives(host){
+ let people=Object.keys(records).map(Number).filter(i=>i>7&&!records[i].same).map(i=>{let p=records[i];return {i,p,b:yearIn(p.born),d:yearIn(p.died),r:pathRank(i),l:line(i)}}).filter(x=>x.b>=900&&x.d>x.b&&x.d-x.b<111).sort((a,b)=>a.b-b.b||a.i-b.i)
+ let from=1000,to=2020,box=el(host,'div');box.className='lives'
+ let head=el(box,'div');head.className='livesHead';let big=el(head,'strong'),sub=el(head,'span')
+ let cv=el(box,'canvas'),H=230;cv.setAttribute('aria-hidden','true')
+ let slide=el(box,'input');slide.type='range';slide.min=from;slide.max=2000;slide.value=livesYear;slide.setAttribute('aria-label','Choose a year')
+ let chips=el(box,'div');chips.className='livesChips';for(let [y,t] of marks){let c=el(chips,'button',y+' · '+t,()=>set(y));c.dataset.y=y}
+ let key=el(box,'small','Each line is one life, from birth to death. Strong lines are supported by records, faint lines are likely. Only people with both years known are drawn.')
+ let list=el(box,'div'),w=0
+ const colour={4:'#33708f',5:'#a5671f',6:'#3b7a4a',7:'#3b7a4a',[STEP]:'#77529a'}
+ function paintLives(){
+  w=box.clientWidth||340;let k=Math.min(3,devicePixelRatio||1);if(cv.width!==Math.round(w*k)){cv.width=w*k;cv.height=H*k;cv.style.height=H+'px'}
+  let c=cv.getContext('2d'),X=y=>(y-from)/(to-from)*w;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,w,H)
+  c.font='11px system-ui';c.fillStyle='#5b6b64';c.textAlign='center';for(let y=1100;y<2000;y+=w<600?200:100){c.fillText(y,X(y),H-3);c.fillStyle='#203f3914';c.fillRect(X(y),0,1,H-18);c.fillStyle='#5b6b64'}
+  people.forEach((x,n)=>{let y=H-24-n/people.length*(H-34),on=x.b<=livesYear&&x.d>=livesYear;c.globalAlpha=on?1:[.6,.4,.26,.2][x.r];c.strokeStyle=colour[x.l]||'#26483e';c.lineWidth=on?1.6:.8;c.beginPath();c.moveTo(X(x.b),y);c.lineTo(X(x.d),y);c.stroke()})
+  c.globalAlpha=1;c.fillStyle='#7e352a';c.fillRect(X(livesYear)-.75,0,1.5,H-18)
+ }
+ function set(y,quiet){
+  livesYear=Math.max(from,Math.min(2000,Math.round(y)));slide.value=livesYear
+  let on=people.filter(x=>x.b<=livesYear&&x.d>=livesYear).sort((a,b)=>generation(a.i)-generation(b.i)||a.r-b.r||a.b-b.b),m=marks.find(x=>x[0]===livesYear)
+  big.textContent=livesYear;sub.textContent=(m?m[1]+' · ':'')+(on.length?on.length+' known '+(on.length===1?'ancestor':'ancestors')+' alive':'No one with both dates known')
+  for(let c of chips.children)c.setAttribute('aria-pressed',+c.dataset.y===livesYear)
+  paintLives();list.replaceChildren()
+  let more=(a,b)=>{for(let x of on.slice(a,b)){let e=el(list,'button','',()=>profile(x.i));e.className='kinrow';e.append(avatar(x.i,40));let t=el(e,'span',x.p.full),age=livesYear-x.b,about=/^c\.|about|–|\//.test(x.p.born)||/^c\.|about|–|\//.test(x.p.died);el(t,'small',(age?(about?'About ':'Aged ')+age:'Born this year')+' · '+kin(x.i).replace('Elmar’s ','')+(x.r?' · '+strength[x.r]:''))}
+   if(on.length>b){let e=el(list,'button','Show '+(on.length-b)+' more',()=>{e.remove();more(b,on.length)})}}
+  more(0,12)
+ }
+ slide.oninput=()=>set(+slide.value)
+ let drag=e=>{let r=cv.getBoundingClientRect();set(from+(e.clientX-r.left)/r.width*(to-from))}
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag(e)};cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId))drag(e)}
+ new ResizeObserver(()=>{if(cv.isConnected&&box.clientWidth!==w)paintLives()}).observe(box)
+ set(livesYear);let c=chips.querySelector('[aria-pressed=true]');if(c)chips.scrollLeft=c.offsetLeft-chips.offsetLeft-20
+}
+/*endextra*/
 function profile(i){
  const p=records[i];if(!p)return
  show(p.full)
@@ -637,7 +748,7 @@ function profile(i){
  let photo=portrait(i),b=action('',()=>photo&&zoom(photo),head);b.className='heroAvatar';b.title=photo?'Open photograph':p.full;b.setAttribute('aria-label',b.title);b.append(avatar(i,62))
  if(!photo)b.disabled=true
  let meta=add('div','',head)
- add('small','Generation '+generation(i)+(pathRank(i)?' · '+sure(i) :'') ,meta)
+ add('small',(i>1?kin(i):'Generation 1')+(pathRank(i)?' · '+sure(i) :'') ,meta)
  if(p.born||p.died)add('div',[p.born&&'Born '+p.born,p.died&&'Died '+p.died].filter(Boolean).join(' · '),meta)
  if(p.origin||p.place){
  let links=add('div','',meta);links.className='profilePlaces'
@@ -679,13 +790,13 @@ function profile(i){
  }}
  moments();let next=order(),k=next.indexOf(p.same||i);if(k>=0){let row=add('div','');row.className='turn';action('All stories',()=>{currentTopic='All';stories()},row);let nxt=next[(k+1)%next.length];action('Next · '+records[nxt].full.split(' ')[0]+' →',()=>profile(nxt),row)}
  }else{if(!p.life)readable(content,p.source);moments()}
- action('Explore this branch',()=>focusBranch(i)).className='focus'
+ action('Explore this branch',()=>focusBranch(i)).className='focus';if(i>7&&i!==STEP){let sh=action('Share '+p.full.split(' ')[0],()=>send(sh,p.full,'',personUrl(i)))}
  if(i>1){
  let ids=[];for(let n=i;n;n=childOf(n))ids.unshift(n)
- let gap=ids.find(n=>records[n]?.rank??(n!==1))
+ let gap=pathRank(i)&&ids.find(n=>n>1&&(records[n]?.rank??2)===pathRank(i))
  let summary=add('div');summary.className='verdict'
- add('strong',gap?'This line needs a check':'Supported family link',summary)
- if(gap){let n=gap;action('Check '+records[n].full+' → '+records[childOf(n)].full,()=>{if(n===i){about.open=true;about.scrollIntoView({block:'nearest'})}else profile(n)},summary)}
+ add('strong',gap?'Weakest link on this line · '+strength[pathRank(i)]:'Supported family link',summary)
+ if(gap){let n=gap;action(records[n].full+' → '+records[childOf(n)].full,()=>{if(n===i){about.open=true;about.scrollIntoView({block:'nearest'})}else profile(n)},summary)}
  let path=add('details');add('summary','Connection path · '+(ids.length-1)+' links',path)
  for(let n of ids){let a=action('',()=>profile(n),path);a.className='kinrow';a.append(avatar(n,35));let t=add('span',records[n].full,a);add('small',n===1?'You':(n===STEP?'Father':n%2?'Mother':'Father')+' · '+strength[records[n].rank??2],t)}
  }
@@ -696,6 +807,7 @@ function profile(i){
  for(let [n,title] of [[2*i,'Father'],[2*i+1,'Mother'],[childOf(i),'Child']]){
  if(records[n]){let b=action('',()=>profile(n),family);b.className='kinrow';b.append(avatar(n,40));let t=add('span',records[n].full,b);add('small',title+((n>i&&pathRank(n))?' · '+strength[pathRank(n)]:''),t)}}
  if(i===1||i===2)sideButton(content,'thordur',i===1?'Grandfather':'Father');if(i===5||i===STEP){action(i===5?'Arnar’s father · Þórður':'Arnar’s mother · Jóhanna',()=>profile(i===5?STEP:5),family);sideButton(content,'arnar','Son')}
+ if(i>7&&i!==STEP&&!p.same&&!(records[2*i]&&records[2*i+1])&&generation(i)<=8)askCard(content,i)
  if([1,2,5,10].includes(i))action('Explore the Weywadt line →',()=>focusBranch(41),family)
  let about=add('details');about.open=false;add('summary','Evidence and sources',about);if(p.status)add('small',p.status,about);if(p.source&&p.life&&(p.tales||p.source!==p.life.text))readable(about,p.source)
  for(let [name,url] of p.links||[]){let a=add('a',name+' ↗',about);a.href=url;a.target='_blank';a.rel='noreferrer'}
@@ -1016,11 +1128,12 @@ time.onclick=()=>{
  for(let k of ['born','died'])if(p[k])events.push([+(p[k].match(/\d{4}/)?.[0]||9999),p[k],k==='born'?'Birth':'Death',i])
  }
  for(let t of anecdotes())if(/\d{4}/.test(t.when))events.push([+t.when.match(/\d{4}/)[0],t.when,t.title,t.i,'Stories',t])
- for(let name of ['Stories','Events','All dates'])el(filters,'button',name,()=>render(name))
- render('Stories')
+ for(let name of ['Lives','Stories','Events','All dates'])el(filters,'button',name,()=>render(name))
+ render('Lives')
  function render(mode){
  for(let b of filters.children)b.setAttribute('aria-pressed',b.textContent===mode)
  results.replaceChildren()
+ if(mode==='Lives')return lives(results)
  let years=el(results,'div');years.className='quick';let last
  for(let [yr,date,desc,i,kind,tale] of events.filter(e=>mode==='All dates'||e[4]===mode).sort((a,b)=>a[0]-b[0])){
  let era=yr===9999?'Undated':Math.floor(yr/100)*100+'s'
