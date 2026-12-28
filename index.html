@@ -528,7 +528,6 @@ taleOrder.unshift(...[[193348,0]])/*batch124*/
 taleOrder.unshift(...[[87388,0],[87388,1],[4622,0],[137904,1],[36880,1],[18432001260,0],[48341,0]])/*batch125*/
 taleOrder.unshift(...[[13425,0],[73728005589,0]])/*batch126*/
 taleOrder.unshift(...[[1152000072,0],[1152000074,0],[294,0],[37832,0],[4735,0],[590,0]])/*batch127*/
-taleOrder.unshift(...[[37832,0]])/*batch127b*/
 {const lead=["She followed his voice in the dark", "A night so excellent", "The Christmas the lights came on", "The stranger who wanted his beard", "The man with the solar-powered cap", "A warship or a submarine?", "The day the whales came in", "The boys who fell out of the window", "The union founded in a two-room house", "“Stay far enough east”", "The first votes for women", "The house that came by sea", "A family of bakers and one painter", "A seat on Olli’s lap", "Coffee at the liver works", "What became of the Vesta", "From prisoner to bodyguard", "The builder’s cow", "Who answers for a private army?", "The boat home from Teigarhorn", "Who took the lifebelt?", "A trading post on the moon"],at=([i,j])=>{const n=lead.indexOf(records[i]?.tales?.[j]?.title);return n<0?99:n};taleOrder.sort((a,b)=>at(a)-at(b))}/*lead*/
 const anecdotes=()=>taleOrder.map(([i,j])=>records[i]?.tales?.[j]).filter(t=>t&&!t.hidden)
 const episode='Family tales'
