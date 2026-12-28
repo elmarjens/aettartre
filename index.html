@@ -718,7 +718,7 @@ function taleShelf(grid){
   let cap=el(b,'span');cap.className='cap';el(cap,'strong',t.title);el(cap,'small',records[t.i].full+' · '+t.when+(pathRank(t.i)?' · '+sure(t.i):''))
  }
 }
-function startStories(){let h=location.hash.slice(1),who=/^p-(\d+)$/.exec(h);if(who&&nowAt(+who[1]))return profile(nowAt(+who[1]));let way=/^path-(\d+)$/.exec(h);if(way&&records[+way[1]])return pathView(+way[1]);if(h==='notable')return notablePeople();let t=h&&anecdotes().find(t=>slug(t)===h);if(t)return openTale(t,true);if(h==='kings'){let y=t=>+(/\d{3,4}/.exec(t.when)||[0])[0],l=anecdotes().filter(playlists['Kings and queens']).sort((a,b)=>y(a)-y(b));openTale(l[0],true,l)}}
+function startStories(){let h=location.hash.slice(1),who=/^p-(\d+)$/.exec(h);if(who&&nowAt(+who[1]))return profile(nowAt(+who[1]));let way=/^path-(\d+)(?:-(\d+))?$/.exec(h);if(way&&records[+way[1]])return pathView(+way[1],+way[2]||undefined);if(h==='notable')return notablePeople();let t=h&&anecdotes().find(t=>slug(t)===h);if(t)return openTale(t,true);if(h==='kings'){let y=t=>+(/\d{3,4}/.exec(t.when)||[0])[0],l=anecdotes().filter(playlists['Kings and queens']).sort((a,b)=>y(a)-y(b));openTale(l[0],true,l)}}
 function playAll(){let a=anecdotes(),t=a.find(t=>!seenTales.has(slug(t)))||a[0];if(t){openTale(t);reelOn=true;reelState()}}
 addEventListener('hashchange',()=>{if(location.hash.length>1)startStories()})
 /*endreeljs*/
@@ -902,14 +902,38 @@ function pathsDown(start){
  out=out.filter(p=>key(p)!==key(first)).sort((a,b)=>worst(a)-worst(b)||sum(a)-sum(b)||a.length-b.length)
  return [first,...out]
 }
+// the strongest way up from one grandparent to everyone behind them
+const grands=()=>[4,STEP,5,6,7].filter(i=>records[i]),viaMemo={}
+function viaMap(g){
+ if(viaMemo[g])return viaMemo[g]
+ let best=new Map(),q=[[[g,null]]]
+ for(let cost=0;cost<q.length;cost++)for(let [spot,from] of q[cost]||[]){
+  let r=real(spot);if(best.has(r)||!records[r])continue
+  let me={spot,from,cost};best.set(r,me)
+  for(let o of r===2?[STEP,5]:[2*r,2*r+1])if(records[o]&&!best.has(real(o))){let n=Math.max(Math.floor(cost/1000),linkRank(o))*1000+cost%1000+1;(q[n]=q[n]||[]).push([o,me])}}
+ return viaMemo[g]=best
+}
+function viaPath(g,start){
+ let e=viaMap(g).get(real(start));if(!e)return null
+ let out=[];for(;e;e=e.from)out.push(e.spot)
+ for(let n=childOf(g);n>=1;n=childOf(n))out.push(n)
+ return out
+}
 const nameOf=o=>records[real(o)].full,givenOf=o=>nameOf(o).split(' ')[0]
 const linkWord=o=>(o!==STEP&&o%2?'mother':'father')
 const linkLabel=o=>records[o].legend?'Old legend':['Supported','Very likely','Likely','Records disagree'][linkRank(o)]
 const shortYear=o=>{let p=records[real(o)],b=(p.born||'').match(/\d{3,4}/)?.[0],d=(p.died||'').match(/\d{3,4}/)?.[0];return b||(d?'† '+d:'')}
 const lifeYears=o=>{let p=records[real(o)];return [p.born&&'Born '+p.born,p.died&&'died '+p.died].filter(Boolean).join(' · ').replace(/^died/,'Died')}
-function pathView(start){
- let all=pathsDown(start),which=0,at=0,path
+function pathView(start,through){
+ let first=[];for(let n=start;n>=1;n=childOf(n))first.push(n)
+ let worst=p=>Math.max(...p.slice(0,-1).map(linkRank))
+ let via=grands().map(g=>[g,viaPath(g,start)]).filter(x=>x[1]).map(([g,p])=>[g,first.includes(g)&&worst(first)<=worst(p)?first:p])
+ let split=via.length>1,all=split?via.map(x=>x[1]):pathsDown(start),which=0,at=0,path
+ if(split)which=Math.max(0,via.findIndex(x=>through?x[0]===through:first.includes(x[0])))
  show('Path to Elmar')
+ if(split){el(content,'p',givenOf(start)+' is an ancestor of '+(via.length===5?'all five':via.length)+' of Elmar’s grandparents. Choose who to go through.').className='reading'}
+ let gp=el(content,'div');gp.className='livesChips'
+ if(split)via.forEach(([g,p],n)=>{let b=el(gp,'button','Through '+givenOf(g)+' · '+(p.length-1)+' steps',()=>{which=n;at=0;open=false;load()});b.dataset.n=n})
  let sum=el(content,'div');sum.className='pathSum'
  let snake=el(content,'div');snake.className='snake'
  let card=el(content,'section');card.className='proof';card.setAttribute('aria-live','polite')
@@ -917,11 +941,12 @@ function pathView(start){
  let ways=el(content,'div'),pick=el(content,'div');pick.className='livesChips'
  let open=false
  let shown=Math.min(all.length,6)
- if(all.length>1){el(ways,'h3','Other ways down');el(ways,'p',givenOf(start)+' is an ancestor '+(all.length>=40?'at least 40':all.length)+' times over, because distant relatives married each other further down.'+(all.length>shown?' Here are '+shown+' of the ways.':'')).className='reading'}
- if(all.length>1)all.slice(0,shown).forEach((p,n)=>{let b=el(pick,'button',n?'Another way '+(n+1)+' · '+(p.length-1)+' steps':'This way · '+(p.length-1)+' steps',()=>{which=n;at=0;open=false;load();info.scrollTo({top:0})});b.dataset.n=n})
+ if(!split&&all.length>1){el(ways,'h3','Other ways down');el(ways,'p',givenOf(start)+' is an ancestor '+(all.length>=40?'at least 40':all.length)+' times over, because distant relatives married each other further down.'+(all.length>shown?' Here are '+shown+' of the ways.':'')).className='reading'}
+ if(!split&&all.length>1)all.slice(0,shown).forEach((p,n)=>{let b=el(pick,'button',n?'Another way '+(n+1)+' · '+(p.length-1)+' steps':'This way · '+(p.length-1)+' steps',()=>{which=n;at=0;open=false;load();info.scrollTo({top:0})});b.dataset.n=n})
  let W=0
  function load(){
-  path=all[which];for(let b of pick.children)b.setAttribute('aria-pressed',+b.dataset.n===which)
+  path=all[which];for(let b of [...pick.children,...gp.children])b.setAttribute('aria-pressed',+b.dataset.n===which)
+  {let c=gp.children[which];if(c)gp.scrollLeft=c.offsetLeft-gp.offsetLeft-20}
   sum.replaceChildren();let links=path.slice(0,-1),count=[0,1,2,3].map(r=>links.filter(o=>linkRank(o)===r).length)
   el(sum,'strong',links.length+' steps from '+nameOf(path[0]).replace(/, .*/,''))
   let bar=el(sum,'div');bar.className='pathBar';bar.setAttribute('aria-hidden','true')
@@ -967,7 +992,7 @@ function pathView(start){
   more.replaceChildren()
   if(real(o)>7)el(more,'button','Explore the tree from '+givenOf(o),()=>focusBranch(real(o)))
   el(more,'button','See this path on the big tree',()=>drawPath(path))
-  let sh=el(more,'button','Share this path',()=>send(sh,nameOf(path[0])+' → Elmar','',location.href.split('#')[0]+'#path-'+path[0]))
+  let sh=el(more,'button','Share this path',()=>send(sh,nameOf(path[0])+' → Elmar','',location.href.split('#')[0]+'#path-'+real(path[0])+(split?'-'+via[which][0]:'')))
   if(!quiet){let a=snake.querySelector('button.on');if(a){let r=a.getBoundingClientRect(),h=card.getBoundingClientRect().top;if(r.bottom>h||r.top<70)a.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
  }
  let x0=null;card.addEventListener('touchstart',e=>{x0=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true})
@@ -1001,22 +1026,27 @@ const notable=[
 ['📜','People from the sagas',[2415919165,2415919164,1207959582,1207959583,18911909,2415920070,77462831616,19365692096,2415919684]],
 ['🏡','Closer to our time',[16,330,661,82,164,84,12,3356,18000000,144000010]],
 ['🐉','Old legends',[154618885234,154618885125,19327360640,38654721280,154618885126,1236951074888,77462831144]]]
-let notableAt=0
+let notableAt=0,notableVia=0
 function notablePeople(){
  show('Notable people');info.classList.add('wide')
  el(content,'p','The best-known people in the tree. Tap one to read more, or follow the path down to Elmar.').className='reading'
  let chips=el(content,'div');chips.className='livesChips'
+ let who=el(content,'div');who.className='livesChips'
+ for(let g of [0,...grands()]){let b=el(who,'button',g?'Through '+givenOf(g):'All grandparents',()=>{notableVia=g;open(notableAt)});b.dataset.g=g}
  let note=el(content,'small');note.className='src';let grid=el(content,'div');grid.className='notables'
  let open=n=>{notableAt=n;[...chips.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===n));{let c=chips.children[n];chips.scrollLeft=c.offsetLeft-chips.offsetLeft-20};grid.replaceChildren()
-  let list=notable[n][2].filter(i=>records[i]&&!records[i].same)
-  note.textContent=list.length+' people'+(n===8?'. These lines come from sagas and old books. Nobody can prove them.':list.some(i=>records[i].pic)?'. Older pictures show how artists imagined them.':'')
+  for(let b of who.children)b.setAttribute('aria-pressed',+b.dataset.g===notableVia)
+  {let c=who.querySelector('[aria-pressed=true]');who.scrollLeft=c.offsetLeft-who.offsetLeft-20}
+  let list=notable[n][2].filter(i=>records[i]&&!records[i].same&&(!notableVia||viaMap(notableVia).has(i)))
+  if(!list.length)el(grid,'p','No one in this group on that side of the family.').className='reading'
+  note.textContent=list.length+(list.length===1?' person':' people')+(n===8?'. These lines come from sagas and old books. Nobody can prove them.':list.some(i=>records[i].pic)?'. Older pictures show how artists imagined them.':'')
   for(let i of list){let p=records[i],c=el(grid,'div'),b=el(c,'button','',()=>profile(i));b.className='notable'
    let f=vault[p.pic]||(p.face&&!crops[i]&&vault[p.face]),top=el(b,'span');top.className='notPic'
    if(f){let im=el(top,'img');im.src=f.url;im.alt='';im.loading='lazy'}else top.append(avatar(i,64))
    el(b,'strong',p.full.replace(/, (King|Queen|Grand Prince|Duke|Earl) .*/,''))
    el(b,'small',[lifeYears(i).replace(/Born |died |Died /g,'').replace(' · ','–')].filter(Boolean).join(''))
    if(p.life&&!/A name (in|from)|in the old books/.test(p.life.title))el(b,'span',p.life.title).className='notLine'
-   let r=el(c,'button',(generation(i)-1)+' steps to Elmar',()=>pathView(i));r.className='notPath';r.style.setProperty('--c',tone[pathRank(i)]);r.title=mark(i)}
+   let v=notableVia&&viaPath(notableVia,i),r=el(c,'button',(v?v.length-1:generation(i)-1)+' steps to Elmar',()=>pathView(i,notableVia||undefined));r.className='notPath';r.style.setProperty('--c',tone[v?Math.floor(viaMap(notableVia).get(i).cost/1000):pathRank(i)]);if(!v)r.title=mark(i)}
  }
  notable.forEach((c,n)=>el(chips,'button',c[0]+' '+c[1],()=>open(n)));el(chips,'button','🧳 Moved abroad',()=>abroad())
  open(notableAt)
