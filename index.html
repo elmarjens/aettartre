@@ -344,6 +344,19 @@ body>header h1{line-height:1.05}body>header h1 #total{display:block;font:normal 
 #content .portraitFig .scene{height:auto;max-height:440px}#content .portraitFig .scene img{max-height:440px;width:auto;margin:0 auto}
 .notable>strong,.notable>small,.notLine{max-width:100%;overflow-wrap:break-word}#content .notPath{width:100%}
 #info>button{z-index:4}
+.meetWho{display:flex;gap:4px;justify-content:space-between;max-width:460px;margin:8px 0}#content .meetWho button{flex:1;display:grid;justify-items:center;gap:4px;margin:0;padding:6px 0;border:0;background:none;font:13px Georgia;color:#203d38;border-radius:14px;min-width:0}
+.meetWho .av{outline:4px solid var(--c);outline-offset:2px}.meetWho [aria-pressed=false]{opacity:.42}.meetWho [aria-pressed=false] .av{outline-color:#b9c2bb}
+#content .meetSay{font:16px/1.45 Georgia;color:#203d38;margin:10px 0}
+.metro{position:relative;isolation:isolate;margin:14px 0 4px}.metro svg{position:absolute;inset:0;z-index:-1}
+#content .metro button{position:absolute;margin:0}
+#content .metroOne{transform:translateX(-50%);display:grid;justify-items:center;gap:2px;padding:0;border:0;background:none;min-height:0;font:13px/1.2 Georgia;color:#203d38}
+.metroOne>span:not(.av){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#faf9f5;border-radius:6px;padding:0 4px}.metroOne small{font:11px/1.2 system-ui;color:#5b6b64;background:#faf9f5;border-radius:6px;padding:0 4px}
+.metroOne .av{outline:3px solid #faf9f5}.metroOne.joins .av{outline:3px solid #203d38;outline-offset:1px}
+#content .metroMid{transform:translate(-50%,-50%);min-height:30px;min-width:38px;padding:2px 8px;border-radius:16px;border:1px solid #203f3933;background:#fffefa;font:600 12.5px system-ui;color:#28594c}.metroMid{white-space:nowrap}.pathKeyOne{display:block;font:13px system-ui;color:#45605a;margin:12px 0 0}.pathKeyOne:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px}.metroMid:after{content:"";position:absolute;inset:-8px}
+.meetMore:not(:empty){background:#fffefa;border:1px solid #203f3920;border-radius:16px;padding:12px 14px;margin:8px 0;font:16px Georgia}
+.meetRow{display:flex;gap:4px;overflow-x:auto;margin-top:8px;padding-bottom:4px}#content .meetRow button{flex:0 0 84px;display:grid;justify-items:center;align-content:start;gap:3px;margin:0;padding:4px 2px;border:0;background:none;font:12.5px/1.2 Georgia;color:#203d38}.meetRow small{font:11px system-ui;color:#5b6b64}
+#content .meetGo{background:#fffefa;color:#203d38;border:1px solid #203f3930}.meetGo small{color:#5b6b64}#content .meetGo small{color:#5b6b64}.lanes{display:flex;gap:4px}.lanes i{width:6px;height:30px;border-radius:4px;margin:0;background:var(--c)}
+#content .pathGo.meetGo .lanes i{margin:0}
 /*endextracss*/
 #info.gift{width:min(560px,94vw);background:#fcfaf4}
 .gift h2{font:normal clamp(31px,5vw,44px) Georgia;color:#7e352a;margin:0 0 16px}
@@ -359,7 +372,7 @@ body>header h1{line-height:1.05}body>header h1 #total{display:block;font:normal 
 .gift #content>small{display:block;margin-top:10px;font:13px/1.45 system-ui;color:#45605a}
 #info .heroAvatar:disabled{cursor:default}
 #sources{display:none}
-</style><header><h1>Ættartré<small id="total"></small></h1><nav><button id="discover">Stories</button><button id="albumOpen">Photos</button><button id="time">Timeline</button><button id="mapOpen">Map</button><button id="people">Search</button><button id="missing" onclick="missingPieces()">Missing</button><button id="notable" onclick="window.notableOpen()">Notable</button><button id="sources" hidden>About</button><button id="gallery" hidden>Archive</button><button id="places" hidden>Places</button><button id="kin" hidden>Relatives</button></nav><span id="note"></span><button class="primary" id="download">▶ Play stories</button></header>
+</style><header><h1>Ættartré<small id="total"></small></h1><nav><button id="discover">Stories</button><button id="albumOpen">Photos</button><button id="time">Timeline</button><button id="mapOpen">Map</button><button id="meet" onclick="window.meetOpen()">Lines meet</button><button id="people">Search</button><button id="missing" onclick="missingPieces()">Missing</button><button id="notable" onclick="window.notableOpen()">Notable</button><button id="sources" hidden>About</button><button id="gallery" hidden>Archive</button><button id="places" hidden>Places</button><button id="kin" hidden>Relatives</button></nav><span id="note"></span><button class="primary" id="download">▶ Play stories</button></header>
 <main><div id="chart"><svg id="fan" aria-label="Ancestry fan. Drag to pan, scroll to zoom." tabindex="0"></svg></div></main>
 <div id="controls"><div class="pill filter"><select id="evidence" aria-label="Evidence on the entire path"><option value="0">Supported</option><option value="1">Very likely</option><option value="3" selected>Likely</option></select></div><div class="pill"><select id="depth" aria-label="Visible generations"></select><button id="allView">Fit all</button></div><div class="pill"><button class="sign" id="minus" aria-label="Zoom out">−</button><button id="pct" title="Fit selection">100%</button><button class="sign" id="plus" aria-label="Zoom in">+</button><button id="homeView" title="Reset to Elmar" aria-label="Reset to Elmar"><svg style="display:block;width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11 12 3l9 8v9h-6v-6H9v6H3z"/></svg></button></div></div>
 <div id="jump" aria-label="Explore a branch"><button data-go="9000000" style="--c:#997fae">Þórður</button><button data-go="4" style="--c:#598ca4">Einar</button><button data-go="5" style="--c:#af8750">Jóhanna</button><button data-go="6" style="--c:#628c6b">Jens</button><button data-go="7" style="--c:#628c6b">Sigríður</button></div><div id="trail"></div><div id="tip"></div><div hidden><div id="rail"></div><div id="list"></div><div id="branches"></div><div id="count"></div></div>
@@ -720,7 +733,7 @@ function taleShelf(grid){
   let cap=el(b,'span');cap.className='cap';el(cap,'strong',t.title);el(cap,'small',records[t.i].full+' · '+t.when+(pathRank(t.i)?' · '+sure(t.i):''))
  }
 }
-function startStories(){let h=location.hash.slice(1),who=/^p-(\d+)$/.exec(h);if(who&&nowAt(+who[1]))return profile(nowAt(+who[1]));let way=/^path-(\d+)(?:-(\d+))?$/.exec(h);if(way&&records[+way[1]])return pathView(+way[1],+way[2]||undefined);if(h==='notable')return notablePeople();let t=h&&anecdotes().find(t=>slug(t)===h);if(t)return openTale(t,true);if(h==='kings'){let y=t=>+(/\d{3,4}/.exec(t.when)||[0])[0],l=anecdotes().filter(playlists['Kings and queens']).sort((a,b)=>y(a)-y(b));openTale(l[0],true,l)}}
+function startStories(){let h=location.hash.slice(1),who=/^p-(\d+)$/.exec(h);if(who&&nowAt(+who[1]))return profile(nowAt(+who[1]));let way=/^path-(\d+)(?:-(\d+))?$/.exec(h);if(way&&records[+way[1]])return pathView(+way[1],+way[2]||undefined);if(h==='notable')return notablePeople();let mt=/^meet(?:-(\d+)(?:-(\d+))?)?$/.exec(h);if(mt&&(!mt[1]||records[+mt[1]]))return meetView(+mt[1]||0,mt[2]?[...mt[2]].map(k=>grands()[+k]).filter(Boolean):undefined);let t=h&&anecdotes().find(t=>slug(t)===h);if(t)return openTale(t,true);if(h==='kings'){let y=t=>+(/\d{3,4}/.exec(t.when)||[0])[0],l=anecdotes().filter(playlists['Kings and queens']).sort((a,b)=>y(a)-y(b));openTale(l[0],true,l)}}
 function playAll(){let a=anecdotes(),t=a.find(t=>!seenTales.has(slug(t)))||a[0];if(t){openTale(t);reelOn=true;reelState()}}
 addEventListener('hashchange',()=>{if(location.hash.length>1)startStories()})
 /*endreeljs*/
@@ -1054,6 +1067,115 @@ function notablePeople(){
  open(notableAt)
 }
 window.notableOpen=notablePeople
+// ---- where the grandparents' lines meet, drawn like a metro map
+const laneTone=g=>({4:'#2f7ea6',[STEP]:'#8a5fb0',5:'#c98a1c',6:'#2f8a5b',7:'#c4503f'})[g]
+let meetWho=null
+const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]
+function meetings(who){
+ let maps=who.map(viaMap),out=[],small=maps.reduce((a,b)=>a.size<b.size?a:b)
+ for(let r of small.keys()){
+  if(maps.some(m=>!m.has(r)))continue
+  let es=maps.map(m=>m.get(r)),kids=new Set(es.map(e=>e.from?real(e.from.spot):'g'+r))
+  if(kids.size<2)continue
+  let steps=es.map(e=>e.cost%1000+2)
+  out.push({id:r,far:Math.max(...steps),near:Math.min(...steps),sum:steps.reduce((a,b)=>a+b),rank:Math.max(...es.map(e=>Math.floor(e.cost/1000)))})}
+ return out.sort((a,b)=>a.far-b.far||a.sum-b.sum||a.rank-b.rank)
+}
+function metro(top,who){
+ let ways=who.map(g=>({g,p:viaPath(g,top).map(real)})),next=new Map(),prev=new Map(),put=(m,a,b)=>{if(!m.has(a))m.set(a,new Set());m.get(a).add(b)}
+ for(let {p} of ways)p.forEach((o,k)=>{if(k)put(prev,o,p[k-1]);if(k<p.length-1)put(next,o,p[k+1])})
+ let must=new Set([top,1,2,3,...who]),isKey=o=>must.has(o)||next.get(o)?.size>1||prev.get(o)?.size>1
+ let nodes=new Map(),edges=new Map()
+ for(let {g,p} of ways){let last=null,mid=[]
+  for(let o of p){if(!isKey(o)){mid.push(o);continue}
+   if(!nodes.has(o))nodes.set(o,{o,who:[],row:0});nodes.get(o).who.push(g)
+   if(last!==null){let k=last+'>'+o+'>'+mid[0];if(!edges.has(k))edges.set(k,{a:last,b:o,mid,who:[]});edges.get(k).who.push(g)}
+   last=o;mid=[]}}
+ let E=[...edges.values()],N=[...nodes.values()]
+ for(let again=true,n=0;again&&n<99;n++){again=false;for(let e of E){let a=nodes.get(e.a),b=nodes.get(e.b);if(b.row<a.row+1){b.row=a.row+1;again=true}}}
+ // grandparents, parents and Elmar share the last three rows
+ let low=Math.max(...who.filter(g=>nodes.has(g)).map(g=>nodes.get(g).row))
+ for(let n of N)if(who.includes(n.o))n.row=low;else if(n.o===2||n.o===3)n.row=low+1;else if(n.o===1)n.row=low+2
+ let perms=a=>a.length<2?[a]:a.flatMap((x,k)=>perms([...a.slice(0,k),...a.slice(k+1)]).map(p=>[x,...p])),dad=who.filter(g=>childOf(g)===2),mum=who.filter(g=>childOf(g)===3)
+ let best=null,xOf=(n,lane)=>n.who.reduce((t,g)=>t+lane.indexOf(g),0)/n.who.length
+ for(let d of perms(dad))for(let m of perms(mum)){let lane=[...d,...m],bad=0,x=new Map(N.map(n=>[n.o,xOf(n,lane)]))
+  for(let e of E){let a=nodes.get(e.a),b=nodes.get(e.b);bad+=Math.abs(x.get(e.a)-x.get(e.b))
+   for(let n of N)if(n.row>a.row&&n.row<b.row&&Math.abs(x.get(n.o)-x.get(e.b))<.6)bad+=6}
+  for(let a of N)for(let b of N)if(a.o<b.o&&a.row===b.row&&Math.abs(x.get(a.o)-x.get(b.o))<.95)bad+=9
+  if(!best||bad<best.bad)best={bad,lane,x}}
+ return {N,E,nodes,ways,rows:low+3,...best}
+}
+function meetView(id,chosen){
+ let all=grands();if(chosen)meetWho=chosen;if(!meetWho||(id&&!chosen&&meetWho.some(g=>!viaMap(g).has(id))))meetWho=all
+ if(id)meetWho=meetWho.filter(g=>viaMap(g).has(id));if(meetWho.length<2)meetWho=all.filter(g=>!id||viaMap(g).has(id))
+ show('Where the lines meet');info.classList.add('wide')
+ el(content,'p','Each colour is one grandparent. Follow the lines up and see who they share. Tap the faces to compare only some of them.').className='reading'
+ let faces=el(content,'div');faces.className='meetWho'
+ let say=el(content,'p');say.className='meetSay'
+ let list=el(content,'div');list.className='livesChips'
+ let map=el(content,'div');map.className='metro'
+ let more=el(content,'div');more.className='meetMore';more.setAttribute('aria-live','polite')
+ let foot=el(content,'div');foot.className='pathMore'
+ for(let g of all){let b=el(faces,'button','',()=>{
+   let on=meetWho.includes(g);if(on&&meetWho.length<3){say.textContent='Keep at least two grandparents, so there is something to compare.';return}
+   meetWho=all.filter(x=>x===g?!on:meetWho.includes(x));id=0;load()});b.style.setProperty('--c',laneTone(g));b.dataset.g=g;b.append(avatar(g,46));el(b,'span',givenOf(g))}
+ let W=0,M=null
+ function load(){
+  for(let b of faces.children)b.setAttribute('aria-pressed',meetWho.includes(+b.dataset.g))
+  let found=meetings(meetWho);list.replaceChildren();more.replaceChildren();map.replaceChildren();foot.replaceChildren();W=0;M=null
+  if(!found.length){say.textContent='No shared ancestor found yet for '+andList(meetWho.map(givenOf))+'.';return}
+  let close=found[0].id;id=id||close;let me=found.find(f=>f.id===id)||{id}
+  let short=found.slice(0,8);if(!short.some(f=>f.id===id))short.push({id})
+  for(let f of short){let b=el(list,'button',(f.id===close?'Closest: ':'')+nameOf(f.id).replace(/, .*/,''),()=>{id=f.id;load()});b.setAttribute('aria-pressed',f.id===id)}
+  {let c=list.querySelector('[aria-pressed=true]');list.scrollLeft=c.offsetLeft-list.offsetLeft-20}
+  M=metro(id,meetWho);let steps=M.ways.map(w=>w.p.length-1),lo=Math.min(...steps),hi=Math.max(...steps),y=lifeYears(id).replace('Born ','born ').replace('Died','died')
+  say.replaceChildren();el(say,'strong',nameOf(id));say.append((y?' ('+y+')':'')+' is an ancestor of '+(meetWho.length===5?'all five grandparents':andList(meetWho.map(givenOf)))+', '+(lo===hi?lo:lo+' to '+hi)+' steps above Elmar.'+(id===close?' This is the closest meeting point on the best-proven lines.':''))
+  {let w=Math.max(...meetWho.map(g=>Math.floor(viaMap(g).get(id).cost/1000))),t=el(map.parentNode,'span',w?'Weakest link on these lines: '+['','very likely','likely','records disagree'][w]:'Every link on these lines is supported');t.className='pathKeyOne';t.style.setProperty('--c',tone[w]);content.querySelectorAll('.pathKeyOne').forEach(x=>x!==t&&x.remove());map.before(t)}
+  layout()
+  let send1=el(foot,'button','Share this map',()=>send(send1,'Where the lines meet: '+nameOf(id),'',location.href.split('#')[0]+'#meet-'+id+'-'+meetWho.map(g=>all.indexOf(g)).join('')))
+  el(foot,'button','See the lines on the big tree',()=>drawLines(id,meetWho))
+  el(foot,'button','About '+givenOf(id),()=>profile(id))
+ }
+ function tell(e){
+  more.replaceChildren();el(more,'strong',e.mid.length+(e.mid.length===1?' person':' people')+' between '+givenOf(e.a)+' and '+givenOf(e.b))
+  let row=el(more,'div');row.className='meetRow';for(let o of e.mid){let b=el(row,'button','',()=>profile(o));b.append(avatar(o,40));el(b,'span',nameOf(o));el(b,'small',shortYear(o)||'\u00a0')}
+  more.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+ }
+ function layout(){
+  let w=map.clientWidth;if(!M||!w||w===W)return;W=w;map.replaceChildren()
+  let n=M.lane.length,cw=Math.min(150,w/n),left=(w-cw*n)/2,rh=136,top=40,H=top+(M.rows-1)*rh+66,X=o=>left+cw*(M.x.get(o)+.5),Y=o=>top+M.nodes.get(o).row*rh
+  map.style.height=H+'px';let g=svgEl(map,'svg',{width:w,height:H,'aria-hidden':'true'}),pills=[]
+  let order=s=>[...s].sort((a,b)=>M.lane.indexOf(a)-M.lane.indexOf(b)),twin=new Map()
+  for(let e of M.E){let key=e.a+'>'+e.b;twin.set(key,(twin.get(key)||0)+1);e.nth=twin.get(key)-1}
+  for(let e of M.E){let s=order(e.who),many=twin.get(e.a+'>'+e.b),bow=many>1?(e.nth-(many-1)/2)*cw*.9:0
+   let x=X(e.a),y=Y(e.a),x2=X(e.b),y2=Y(e.b),turn=y+rh*.8,mx=x2+bow
+   s.forEach((q,k)=>{let d=(k-(s.length-1)/2)*6,A=order(M.nodes.get(e.a).who),B=order(M.nodes.get(e.b).who),da=(A.indexOf(q)-(A.length-1)/2)*6,db=(B.indexOf(q)-(B.length-1)/2)*6
+    let path=bow?'M'+(x+da)+' '+y+'C'+(mx+d)+' '+(y+rh*.35)+' '+(mx+d)+' '+(y2-rh*.35)+' '+(x2+db)+' '+y2:y2-y>rh*1.2?'M'+(x+da)+' '+y+'C'+(x+da)+' '+(y+rh*.55)+' '+(x2+db)+' '+(y+rh*.3)+' '+(x2+db)+' '+turn+'V'+y2:'M'+(x+da)+' '+y+'C'+(x+da)+' '+(y+rh*.5)+' '+(x2+db)+' '+(y+rh*.5)+' '+(x2+db)+' '+y2
+    svgEl(g,'path',{d:path,fill:'none',stroke:laneTone(q),'stroke-width':5,'stroke-linecap':'round'})})
+   if(e.mid.length)pills.push([bow?x2+bow*.75:x2,bow?(y+y2)/2:y2-rh*.31,e])}
+  for(let [x,y,e] of pills){let b=el(map,'button','+'+e.mid.length,()=>tell(e));b.className='metroMid';b.style.cssText='left:'+x+'px;top:'+y+'px';b.setAttribute('aria-label',e.mid.length+' people between '+nameOf(e.a)+' and '+nameOf(e.b))}
+  for(let q of M.N){let joins=q.who.length>1&&new Set(M.E.filter(e=>e.a===q.o).map(e=>e.b+'-'+e.mid[0])).size>1&&q.o>3&&q.o!==STEP,big=q.o===M.N[0].o,av=big?58:joins?48:44
+   let b=el(map,'button','',()=>profile(q.o));b.className='metroOne'+(joins?' joins':'');b.style.cssText='left:'+X(q.o)+'px;top:'+(Y(q.o)-av/2)+'px;width:'+Math.max(66,cw*Math.min(2,q.who.length)-4)+'px';b.append(avatar(q.o,av));el(b,'span',q.o===1?'Elmar':givenOf(q.o));let yr=shortYear(q.o);if(yr&&q.o>3&&!meetWho.includes(q.o))el(b,'small',yr);b.title=nameOf(q.o)}
+ }
+ new ResizeObserver(()=>{if(map.isConnected)layout()}).observe(map)
+ load()
+}
+function drawLines(top,who){
+ let ways=who.map(g=>({g,p:viaPath(g,top)}));if(ways.some(w=>w.p.slice(0,-1).some(o=>linkRank(o)>+evidence.value)))evidence.value=3
+ root=1;info.close();draw()
+ let at=o=>{if(real(o)===1)return [0,0];let g=stage.querySelector('[data-id="'+o+'"]>g'),m=/translate\(([-\d.e]+),([-\d.e]+)/.exec(g?.getAttribute('transform')||'');return m&&[+m[1],+m[2]]}
+ let layer=svgEl(stage,'g',{class:'pathLayer','pointer-events':'none'})
+ ways.forEach(({g,p},k)=>{let pts=p.map(at).filter(Boolean),d='M'+pts.map(q=>q.join(' ')).join('L'),wide=4+(ways.length-1-k)*2.5
+  if(!k)svgEl(layer,'path',{d,style:'stroke:#fffefa;stroke-width:'+(wide+4)+'px'})
+  svgEl(layer,'path',{d,style:'stroke:'+laneTone(g)+';stroke-width:'+wide+'px'})
+  svgEl(layer,'path',{d:'M'+pts[0].join(' ')+'h.01',style:'stroke:'+laneTone(g)+';stroke-width:18px'})})
+ fit(Math.max(3,...ways.flatMap(w=>w.p.map(o=>generation(o)))))
+ pathBar=el(document.body,'div');pathBar.className='pathPill pill'
+ let clear=()=>{pathOff();stage.querySelector('.pathLayer')?.remove()}
+ el(pathBar,'button','← The map',()=>{clear();meetView(real(top),who)});el(pathBar,'span',givenOf(top));el(pathBar,'button','Clear',clear)
+}
+const meetCount=i=>i>7&&i!==STEP?grands().filter(g=>viaMap(g).has(i)):[]
+window.meetOpen=()=>meetView()
 /*endextra*/
 function profile(i){
  const p=records[i];if(!p)return
@@ -1084,7 +1206,8 @@ function profile(i){
  }}
  if(p.question&&i!==84){let q=add('div','');q.className='uncertain';add('strong',p.question[0],q);add('div',p.question[1],q)}
  }
- if(i>1&&!p.same){let go=action('',()=>pathView(i));go.className='pathGo';let f=add('span','',go);f.className='faces';f.append(avatar(i,34),avatar(1,34));let t=add('span','',go);add('b','Path to Elmar',t);add('small',(generation(i)-1)+(generation(i)>2?' steps':' step')+', with the proof for each',t);add('i','→',go)}
+ if(i>1&&!p.same){let go=action('',()=>pathView(i));go.className='pathGo';let f=add('span','',go);f.className='faces';f.append(avatar(i,34),avatar(1,34));let t=add('span','',go);add('b','Path to Elmar',t);add('small',(generation(i)-1)+(generation(i)>2?' steps':' step')+', with the proof for each',t);add('i','→',go)
+  let lines=meetCount(i);if(lines.length>1){let m=action('',()=>meetView(i,lines));m.className='pathGo meetGo';let l=add('span','',m);l.className='lanes';for(let g of lines)add('i','',l).style.setProperty('--c',laneTone(g));let t=add('span','',m);add('b','Lines meet here',t);add('small',lines.length===5?'All five grandparents come from here':andList(lines.map(givenOf))+' both come from here'.replace('both',lines.length>2?'all':'both'),t);add('i','→',m)}}
  if(p.pic&&vault[p.pic]){let w=add('div','');w.className='portraitFig';feature(w,p.pic)}
  if(i===213||i===219||i===13){
  let paths=add('section','');paths.className='joinPaths';add('h3','Two paths to Ragnheiður',paths)
